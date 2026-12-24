@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% set title = "Login" %}
+{% set page_css = "login.css" %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-inner">
+
+      <h1 class="auth-title">Login</h1>
+      <p class="auth-subtitle">Welcome back. Please sign in.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      {% for category, msg in messages %}
+      <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+
+      <form method="POST" class="auth-form">
+        <div class="field-group full">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" class="field" placeholder="name@example.com" required>
+        </div>
+
+        <div class="field-group full">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" class="field" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-primary full">Login</button>
+
+        <div class="auth-links">
+          <span class="muted">No account?</span>
+          <a class="link" href="{{ url_for('register') }}">Register</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

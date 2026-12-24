@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set title = "Assign Reviewer" %}
+{% set page_css = "admin_assign_reviewer.css" %}
+
+{% block content %}
+<div class="assign-wrap">
+  <div class="assign-card">
+
+    <h1 class="assign-title">Assign Reviewer</h1>
+
+    <div class="meta-grid">
+      <div class="meta-row"><b>Project:</b> <span>{{ project.name }}</span></div>
+      <div class="meta-row"><b>Specialization:</b> <span>{{ project.specialization or "—" }}</span></div>
+    </div>
+
+    <form method="POST" class="form">
+      <div>
+        <div class="field-label">Select reviewer</div>
+        <select name="assignee_id" required class="select">
+          <option value="">-- Choose Reviewer --</option>
+          {% for j in judges %}
+          <option value="{{ j.id }}">
+            {{ j.full_name }}{% if j.specialization %} ({{ j.specialization }}){% endif %}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Assign</button>
+      </div>
+    </form>
+
+    {% if not judges %}
+    <div class="hint">
+      No reviewers found with specialization: <b>{{ project.specialization }}</b>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

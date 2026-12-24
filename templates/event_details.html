@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% set title = "Event Details" %}
+{% set page_css = "admin_event_details.css" %}
+
+{% block content %}
+<div class="page-wrap">
+
+    <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Back to Dashboard</a>
+
+    <div class="event-head">
+        <div>
+            <h1 class="event-title">{{ event.name }}</h1>
+            <p class="event-meta">
+                {{ event.date }} | Tracks: {{ event.tracks }}
+            </p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Student Projects in this Event</h2>
+
+    <div class="card">
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th width="20%">Name</th>
+                        <th width="15%">Category</th>
+                        <th width="15%">Specialization</th>
+                        <th width="15%">Reviewer</th>
+                        <th width="10%">Status</th>
+                        
+                        <th width="10%" class="col-score">Score</th>
+                        
+                        <th width="15%" style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% if projects %}
+                    {% for p in projects %}
+                    <tr>
+                        <td><span class="pname">{{ p.name }}</span></td>
+                        <td>{{ p.category }}</td>
+                        <td>{{ p.specialization if p.specialization else "-" }}</td>
+
+                        <td>
+                            {% set rstat = (p.judge_status or 'none')|lower %}
+                            {% if p.judge_id %}
+                                {% if rstat == 'accepted' %}
+                                    <span class="pill pill-ok">Accepted</span>
+                                {% elif rstat == 'pending' %}
+                                    <span class="pill pill-warn">Pending</span>
+                                {% elif rstat == 'rejected' %}
+                                    <span class="pill pill-muted">Rejected</span>
+                                {% else %}
+                                    <span class="pill pill-accent">Assigned</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="pill pill-muted">Not assigned</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% set pst = (p.status or '')|lower %}
+                            {% if pst == 'graded' %}
+                                <span class="pill pill-ok">Graded</span>
+                            {% elif pst == 'pending' %}
+                                <span class="pill pill-warn">Pending</span>
+                            {% else %}
+                                <span class="pill pill-muted">{{ p.status }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if p.average_score %}
+                                <span class="score-val">{{ p.average_score }}</span>
+                            {% else %}
+                                <span class="score-empty">--</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="actions">
+                                <a class="btn btn-primary"
+                                    href="{{ url_for('admin_assign_judge', project_id=p.id) }}">Assign</a>
+
+                                <form action="{{ url_for('admin_delete_project', project_id=p.id) }}" method="POST"
+                                    onsubmit="return confirm('Delete this project? This cannot be undone.');">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="empty-row">No student projects found for this event yet.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

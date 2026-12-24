@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% set title = "Submit Project" %}
+
+{% block content %}
+<div class="content">
+  <div class="auth-card" style="width: min(800px, 95vw); text-align: left;">
+
+    <h1 style="margin-top: 0;">Submit a Project</h1>
+    <p style="opacity: 0.7; margin-top: 0;">
+      Choose an event created by the organizer, then submit your project details.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data" style="display: grid; gap: 1rem; grid-template-columns: 1fr 1fr;">
+
+      <!-- ✅ Event selector ONLY -->
+      <select name="event_id" class="field" required
+        style="grid-column: span 2; padding: 10px; border-radius: 6px; border: 1px solid #444; background: rgba(0,0,0,0.2); color: white;">
+        <option value="" style="color:black;">-- Choose Event --</option>
+        {% for ev in events %}
+        <option value="{{ ev.id }}" style="color:black;">
+          {{ ev.name }} | {{ ev.date.strftime('%Y-%m-%d') }}
+        </option>
+        {% endfor %}
+      </select>
+
+      <input name="name" placeholder="Project Name" class="field" required
+        style="grid-column: span 2; padding: 10px; border-radius: 6px; border: 1px solid #444; background: rgba(0,0,0,0.2); color: white;">
+
+      <input name="category" placeholder="Category" class="field" required
+        style="padding: 10px; border-radius: 6px; border: 1px solid #444; background: rgba(0,0,0,0.2); color: white;">
+
+      <!-- ✅ Specialization list -->
+      <select name="specialization" class="field" required
+        style="padding: 10px; border-radius: 6px; border: 1px solid #444; background: rgba(0,0,0,0.2); color: white;">
+        <option value="" style="color:black;">-- Choose Specialization --</option>
+        {% for s in specializations %}
+        <option value="{{ s }}" style="color:black;">{{ s }}</option>
+        {% endfor %}
+      </select>
+
+      <input name="team_members" placeholder="Team Members" class="field" required
+        style="grid-column: span 2; padding: 10px; border-radius: 6px; border: 1px solid #444; background: rgba(0,0,0,0.2); color: white;">
+
+      <input name="contact_email" placeholder="Email" class="field" required
+        style="grid-column: span 2; padding: 10px; border-radius: 6px; border: 1px solid #444; background: rgba(0,0,0,0.2); color: white;">
+
+      <input name="description" placeholder="Description" class="field" required
+        style="grid-column: span 2; padding: 10px; border-radius: 6px; border: 1px solid #444; background: rgba(0,0,0,0.2); color: white;">
+
+      <!-- ✅ Upload file -->
+      <div style="grid-column: span 2;">
+        <label style="display:block; margin-bottom: 6px; color:#a0a0b0; font-size: 0.9rem;">
+          Upload Project File (PDF)
+        </label>
+        <input type="file" name="project_file" accept=".pdf,application/pdf" required
+          style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444; background: rgba(0,0,0,0.2); color: white;">
+        <div style="margin-top:6px; font-size: 0.85rem; opacity: 0.65;">
+          PDF only • Max 10MB
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary"
+        style="grid-column: span 2; justify-self: start; padding: 0.6rem 1.5rem;">
+        Submit Project
+      </button>
+    </form>
+
+    {% if not events %}
+    <div
+      style="margin-top: 2rem; padding: 1.5rem; border: 1px dashed rgba(255,255,255,0.2); border-radius: 10px; opacity: 0.8;">
+      No events exist yet. Ask the admin to create an event first.
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

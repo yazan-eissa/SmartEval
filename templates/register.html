@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% set title = "Register" %}
+{% set page_css = "register.css" %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-inner">
+
+      <h1 class="auth-title">Register</h1>
+      <p class="auth-subtitle">Create your account.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      {% for category, msg in messages %}
+      <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+
+      <form method="POST" class="auth-form">
+        <div class="field-group full">
+          <label for="full_name">Full name</label>
+          <input id="full_name" name="full_name" class="field" placeholder="Your full name" required>
+        </div>
+
+        <div class="field-group full">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" class="field" placeholder="name@example.com" required>
+        </div>
+
+        <div class="field-group full">
+          <label for="role">Role</label>
+          <select id="role" name="role" class="field" required>
+            <option value="student">Student</option>
+            <option value="reviewer">Reviewer</option>
+            <option value="admin">Organizer</option>
+          </select>
+        </div>
+
+        <!-- Specialization: show only if role is reviewer -->
+        <div class="field-group full" id="specWrap" style="display:none;">
+          <label for="specialization">Specialization</label>
+          <select id="specialization" name="specialization" class="field">
+            <option value="">-- Select specialization --</option>
+            <option value="AI">AI</option>
+            <option value="Cyber Security">Cyber Security</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Networks">Networks</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Mobile Development">Mobile Development</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Embedded Systems">Embedded Systems</option>
+            <option value="Robotics">Robotics</option>
+          </select>
+          <small class="hint">Required for Reviewer.</small>
+        </div>
+
+        <div class="password-row">
+          <div class="field-group half">
+            <label for="password">Password</label>
+            <input id="password" class="field" type="password" name="password" placeholder="••••••••" required>
+          </div>
+
+          <div class="field-group half">
+            <label for="confirm">Confirm password</label>
+            <input id="confirm" class="field" type="password" name="confirm" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <button class="btn-primary" type="submit">Create account</button>
+      </form>
+
+      <div class="auth-footnote">
+        By creating an account, you agree to follow the course rules and use valid details.
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const roleSel = document.getElementById("role");
+  const specWrap = document.getElementById("specWrap");
+  const specSel = document.getElementById("specialization");
+
+  function updateSpecVisibility() {
+    const role = (roleSel.value || "").toLowerCase();
+    const show = (role === "reviewer");   // only reviewer as you asked
+    specWrap.style.display = show ? "block" : "none";
+    if (!show) specSel.value = "";
+    specSel.required = show;              // enforce only when reviewer
+  }
+
+  roleSel.addEventListener("change", updateSpecVisibility);
+  updateSpecVisibility();
+</script>
+{% endblock %}

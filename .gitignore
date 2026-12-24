@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+instance/
+.env
+.venv/
+venv/
+.idea/
+.vscode/
+*.db
+.coverage

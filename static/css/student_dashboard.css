@@ -1,0 +1,226 @@
+/* =========================
+   Student Dashboard (Readable)
+   ========================= */
+
+:root{
+  --card-bg: rgba(20, 22, 34, 0.62);
+  --card-border: rgba(255,255,255,0.10);
+  --card-shadow: 0 14px 42px rgba(0,0,0,0.40);
+
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.65);
+  --muted-2: rgba(255,255,255,0.45);
+
+  --line: rgba(255,255,255,0.08);
+
+  --accent: #6C63FF;
+  --accent-2: rgba(108, 99, 255, 0.22);
+
+  --warn: #ff9f43;
+  --warn-bg: rgba(255, 159, 67, 0.14);
+
+  --ok: #1dd1a1;
+  --ok-bg: rgba(29, 209, 161, 0.16);
+}
+
+.dashboard-container{
+  max-width: 1100px;
+  margin: 72px auto 90px;
+  padding: 0 20px;
+}
+
+/* Header */
+.dashboard-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 18px;
+  margin-bottom: 26px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.welcome-text h1{
+  margin:0;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-shadow: 0 8px 28px rgba(0,0,0,0.35);
+}
+
+.welcome-text p{
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.btn-create{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap: 10px;
+
+  padding: 11px 22px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(108,99,255,0.95), rgba(108,99,255,0.75));
+  color: white;
+  text-decoration:none;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 10px 28px rgba(108, 99, 255, 0.22);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+.btn-create:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 14px 36px rgba(108, 99, 255, 0.32);
+}
+
+/* Card + table */
+.project-card{
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  overflow:hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.table-responsive{
+  width:100%;
+  overflow-x:auto;
+}
+
+.modern-table{
+  width:100%;
+  border-collapse: collapse;
+  color: var(--text);
+  min-width: 720px; /* makes it readable on small screens (scroll) */
+}
+
+.modern-table th{
+  text-align:left;
+  padding: 18px 20px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  color: var(--muted);
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--line);
+}
+
+.modern-table td{
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  vertical-align: middle;
+  font-size: 15px;
+}
+
+.modern-table tr:hover{
+  background: rgba(255,255,255,0.03);
+}
+
+.project-title{
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.category-tag{
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.score-value{
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.score-dash{
+  color: var(--muted-2);
+  font-weight: 700;
+}
+
+/* Badges */
+.status-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.status-pending{
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: rgba(255,159,67,0.28);
+}
+
+.status-submitted{
+  background: rgba(84,160,255,0.14);
+  color: rgba(84,160,255,0.95);
+  border-color: rgba(84,160,255,0.28);
+}
+
+.status-completed{
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: rgba(29,209,161,0.28);
+}
+
+/* Action button */
+.btn-details{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  padding: 9px 14px;
+  border-radius: 10px;
+  text-decoration:none;
+  font-weight: 800;
+  font-size: 13px;
+
+  color: var(--text);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: background .15s ease, transform .15s ease, border-color .15s ease;
+}
+
+.btn-details:hover{
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(255,255,255,0.18);
+  transform: translateY(-1px);
+}
+
+/* Empty state */
+.empty-state{
+  text-align:center;
+  padding: 70px 18px;
+  color: var(--muted);
+}
+
+.empty-state p{
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 720px){
+  .welcome-text h1{ font-size: 36px; }
+  .dashboard-header{
+    align-items:flex-start;
+    flex-direction: column;
+  }
+}

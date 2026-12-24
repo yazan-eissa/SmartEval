@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% set title = "Assign Judge" %}
+
+{% block content %}
+<div class="content">
+  <div class="auth-card" style="width:min(800px,95vw); text-align:left;">
+
+    <a href="{{ url_for('admin_assign_list', event_id=project.event_id) }}"
+      style="color:#a0a0b0; text-decoration:none; font-size:0.9rem;">
+      ← Back to Assign List
+    </a>
+
+    <h1 style="margin-top:10px;">Assign Reviewer</h1>
+
+    <div style="margin-bottom:1rem; opacity:0.85;">
+      <div><strong>Project:</strong> {{ project.name }}</div>
+      <div><strong>Specialization:</strong> {{ project.specialization or '--' }}</div>
+    </div>
+
+    <form method="POST" style="display:grid; gap:1rem;">
+      <select name="judge_id" required
+        style="padding:10px; border-radius:6px; border:1px solid #444; background:rgba(0,0,0,0.2); color:white;">
+        <option value="" style="color:black;">-- Choose Reviewer --</option>
+        {% for j in judges %}
+        <option value="{{ j.id }}" style="color:black;">
+          {{ j.full_name }}{% if j.specialization %} | {{ j.specialization }}{% endif %}
+        </option>
+        {% endfor %}
+      </select>
+
+      {% if not judges %}
+      <div style="padding:1rem; border:1px dashed rgba(255,255,255,0.2); border-radius:10px; opacity:0.8;">
+        No Reviewers found with the same specialization.
+      </div>
+      {% endif %}
+
+      <button type="submit" class="btn-primary" style="justify-self:start; padding:0.6rem 1.5rem;">
+        Save Assignment
+      </button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

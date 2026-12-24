@@ -1,0 +1,158 @@
+/* =========================
+   Assign Reviewer (Admin)
+   ========================= */
+
+:root{
+  --card-bg: rgba(20, 22, 34, 0.62);
+  --card-border: rgba(255,255,255,0.10);
+  --line: rgba(255,255,255,0.08);
+
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.65);
+
+  --accent: #6C63FF;
+  --accent-2: rgba(108, 99, 255, 0.22);
+
+  --warn: #ff9f43;
+  --warn-bg: rgba(255, 159, 67, 0.14);
+
+  --shadow: 0 14px 42px rgba(0,0,0,0.40);
+}
+
+.assign-wrap{
+  max-width: 980px;
+  margin: 70px auto 90px;
+  padding: 0 20px;
+}
+
+.assign-card{
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  padding: 28px;
+}
+
+.assign-title{
+  margin: 0;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.assign-sub{
+  margin: 14px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.meta-grid{
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.meta-row{
+  display:flex;
+  gap: 10px;
+  align-items:center;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.meta-row b{
+  color: var(--text);
+  font-weight: 900;
+}
+
+.form{
+  margin-top: 18px;
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+}
+
+.field-label{
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 900;
+  color: var(--muted);
+}
+
+.select{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  color: var(--text);
+  outline: none;
+  font-size: 15px;
+}
+
+.select:focus{
+  border-color: rgba(108,99,255,0.55);
+  box-shadow: 0 0 0 4px rgba(108,99,255,0.14);
+}
+
+.actions{
+  display:flex;
+  gap: 12px;
+  align-items:center;
+  margin-top: 4px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-decoration:none;
+  cursor:pointer;
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: transform .15s ease, filter .15s ease, background .15s ease, border-color .15s ease;
+}
+
+.btn-primary{
+  background: linear-gradient(180deg, rgba(108,99,255,0.95), rgba(108,99,255,0.75));
+  color: white;
+  box-shadow: 0 12px 28px rgba(108,99,255,0.18);
+}
+
+.btn-primary:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.hint{
+  margin-top: 16px;
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px dashed rgba(255,255,255,0.16);
+  color: var(--muted);
+  background: rgba(255,255,255,0.03);
+}
+
+.hint b{
+  color: var(--text);
+}
+
+@media (max-width: 720px){
+  .assign-title{ font-size: 32px; }
+  .assign-card{ padding: 20px; }
+}
+
+/* Fix for invisible text in dropdowns */
+.select option {
+  color: #000000;      /* Black text */
+  background: #ffffff; /* White background */
+}

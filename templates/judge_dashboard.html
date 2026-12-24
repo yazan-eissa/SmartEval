@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% set title = "Judge Dashboard" %}
+{% set page_css = "judge_dashboard.css" %}
+
+{% block content %}
+<section class="dashboard">
+
+  {% set evaluated = evaluated_ids if evaluated_ids is defined else [] %}
+
+  <div class="dash-header">
+    <div class="dash-title">
+      <h1>Reviewer Dashboard</h1>
+      <p>
+        Welcome, {{ current_user.full_name }}. Review assigned projects and submit evaluations.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <!-- MOBILE VIEW -->
+    <div class="mobile-projects">
+      {% if projects and projects|length > 0 %}
+      {% for p in projects %}
+      {% set st = (p.status or "pending")|lower %}
+      {% set is_done = (p.id in evaluated) %}
+
+      <div class="project-card">
+        <h3>{{ p.name }}</h3>
+
+        <p class="muted">Team: {{ p.team_members }}</p>
+        <p><strong>Category:</strong> {{ p.category }}</p>
+
+        {% if is_done or st in ["graded", "done", "completed"] %}
+        <span class="pill good">Graded</span>
+        <a class="btn full" href="{{ url_for('submit_evaluation', project_id=p.id) }}">
+          View / Edit
+        </a>
+        {% else %}
+        <span class="pill warn">Pending</span>
+        <a class="btn primary full" href="{{ url_for('submit_evaluation', project_id=p.id) }}">
+          Evaluate
+        </a>
+        {% endif %}
+      </div>
+      {% endfor %}
+      {% else %}
+      <div class="empty">
+        No projects assigned yet.
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- DESKTOP VIEW -->
+    <h2 class="section-title">Assigned Projects</h2>
+    <p class="section-subtitle">List of projects assigned to you for evaluation.</p>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="col-id">ID</th>
+            <th>Project Info</th>
+            <th class="col-cat">Category</th>
+            <th class="col-status">Status</th>
+            <th class="col-actions">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% if projects and projects|length > 0 %}
+          {% for p in projects %}
+          {% set st = (p.status or "pending")|lower %}
+          {% set is_done = (p.id in evaluated) %}
+
+          <tr>
+            <td class="col-id">#{{ p.id }}</td>
+
+            <td>
+              <strong class="proj-name">{{ p.name }}</strong><br />
+              <span class="proj-meta">Student/Team: {{ p.team_members }}</span>
+            </td>
+
+            <td class="col-cat">{{ p.category or "-" }}</td>
+
+            <td class="col-status">
+              {% if is_done or st in ["graded", "done", "completed"] %}
+              <span class="pill good">Graded</span>
+              {% else %}
+              <span class="pill warn">Pending</span>
+              {% endif %}
+            </td>
+
+            <td class="col-actions">
+              <div class="actions">
+                {% if is_done %}
+                <a class="btn" href="{{ url_for('submit_evaluation', project_id=p.id) }}">
+                  View / Edit
+                </a>
+                {% else %}
+                <a class="btn primary" href="{{ url_for('submit_evaluation', project_id=p.id) }}">
+                  Evaluate
+                </a>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+          {% else %}
+          <tr>
+            <td colspan="5" class="empty">
+              No projects assigned yet.
+            </td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

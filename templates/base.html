@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "SmartEval" }}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  {% if page_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ page_css) }}">
+  {% endif %}
+
+  <style>
+    /* 1. Flash Messages Container - Fixed Top Right */
+    .flash-messages {
+      position: fixed;
+      top: 80px;            /* Spacing from the top (below navbar) */
+      right: 20px;          /* Spacing from the right */
+      z-index: 9999;        /* Ensure it sits on top of everything */
+      width: 320px;
+    }
+
+    /* Message Alert Styling */
+    .alert {
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Soft shadow */
+      opacity: 1;
+      transition: opacity 0.5s ease; /* Smooth fade-out transition */
+    }
+    
+    /* Error Style (Red) */
+    .alert-error, .alert-danger {
+      background-color: #ffdddd;
+      color: #d8000c;
+      border-left: 6px solid #d8000c;
+    }
+    
+    /* Success Style (Green) */
+    .alert-success {
+      background-color: #ddffdd;
+      color: #4f8a10;
+      border-left: 6px solid #4f8a10;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('home') }}">SmartEval</a>
+
+      <nav class="nav">
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for(home_for_role(current_user.role)) }}">Dashboard</a>
+        <span>
+          {% if current_user.role == 'admin' %}
+            Organizer
+          {% else %}
+            {{ current_user.role|capitalize }}
+          {% endif %}
+        </span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+
+
+      </nav>
+
+    </header>
+
+    <main class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-messages" id="flash-messages">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Select all alert messages
+      const alerts = document.querySelectorAll('.alert');
+      
+      if (alerts.length > 0) {
+        // Wait for 7 seconds (7000 ms)
+        setTimeout(function() {
+          alerts.forEach(function(alert) {
+            // Start fade out
+            alert.style.opacity = '0';
+            
+            // Remove from DOM after fade out completes (0.5s)
+            setTimeout(function() {
+              alert.remove();
+            }, 500);
+          });
+        }, 7000);
+      }
+    });
+  </script>
+
+</body>
+</html>
